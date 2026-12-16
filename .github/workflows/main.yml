@@ -31,7 +31,12 @@ jobs:
 
       - name: Build Debug APK
         working-directory: ./AppleIntelligenceClean
-        run: gradle assembleDebug --stacktrace
+        run: |
+          GRADLE_VER=$(grep -oP 'gradle-\K[0-9.]+(?=-)' gradle/wrapper/gradle-wrapper.properties || echo "8.7")
+          echo "Using Gradle version: $GRADLE_VER"
+          gradle wrapper --gradle-version "$GRADLE_VER" --no-daemon
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
